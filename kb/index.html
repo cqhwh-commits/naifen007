@@ -3,161 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#fff8f2">
+<meta name="theme-color" content="#F3F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
 <title>锦宝育儿知识库</title>
 <style>
-:root{--bg:#fff8f2;--card:#fff;--ink:#2b2622;--muted:#8a7f78;--line:#f0e4da;--brand:#e8734a;--brand-soft:#fdece3;--green:#2f9e6b;--blue:#3b82c4;--amber:#b9770e;--red:#c9422f;--radius:14px;--shadow:0 2px 10px rgba(80,50,30,.06)}
+/* ===== 设计变量（语义色，按角色命名） ===== */
+:root{color-scheme:light dark;
+  --surface:#F3F5F0;--card:#FFFFFF;--ink:#1B211E;--muted:#5B6660;--line:#E3E7E1;--field:#EDF0EB;
+  --accent:#2E6B4E;--accent-soft:#E2EEE6;--on-accent:#FFFFFF;
+  --marker:#F0B27A;--star:#B86E00;
+  --gA-fg:#1D6B43;--gA-bg:#DFF1E6;--gB-fg:#245A9A;--gB-bg:#E2EBF7;--gC-fg:#7A5200;--gC-bg:#FBEFD6;--gD-fg:#9E332A;--gD-bg:#F9E3E0;
+  --radius:16px;--shadow:0 1px 2px rgba(20,30,25,.06)}
+@media (prefers-color-scheme:dark){:root{
+  --surface:#121513;--card:#1C211E;--ink:#ECEFEA;--muted:#A3ADA6;--line:#2E3531;--field:#242A27;
+  --accent:#7CC39B;--accent-soft:#1F3328;--on-accent:#0F1A14;
+  --marker:#F0B27A;--star:#F2CB7A;
+  --gA-fg:#8ED4AC;--gA-bg:#1D3328;--gB-fg:#9DBEF0;--gB-bg:#1E2A3C;--gC-fg:#F2CB7A;--gC-bg:#3A2E14;--gD-fg:#F2A39A;--gD-bg:#43201D;
+  --shadow:none}}
+
+/* ===== 基础 ===== */
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;padding-bottom:88px}
-a{color:var(--brand);text-decoration:none}
-button{font:inherit;cursor:pointer}
+html{font-size:17px;-webkit-text-size-adjust:auto}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",sans-serif;background:var(--surface);color:var(--ink);line-height:1.55;padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
-.top{position:sticky;top:0;z-index:20;background:rgba(255,248,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== 顶部 ===== */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .top-in{display:flex;align-items:center;justify-content:space-between;height:52px}
-.top-in .logo{display:flex;align-items:center;gap:8px}
-.top-in .logo span{font-weight:700;font-size:17px}
-.top-in .dot{width:10px;height:10px;border-radius:50%;background:var(--brand)}
-.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
-.hero{background:linear-gradient(135deg,#ffe7d8 0%,#fff3ec 100%)}
-.hero .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
-.hero .hello{font-size:15px;color:var(--muted)}
-.hero .age{font-size:14px;color:var(--brand);font-weight:600}
-.hero h2{font-size:24px;margin:6px 0 2px}
-.hero p{font-size:14px;color:var(--muted)}
-.search-bar{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--muted);margin-bottom:18px}
-.sec{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px;font-size:16px}
-.sec span{font-weight:700}
-.sec a{font-size:14px}
-.stage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stage{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
-.stage span{display:block}
-.stage .n{font-weight:600;font-size:15px}
-.stage .c{font-size:12px;color:var(--muted)}
-.stage.cur{border-color:var(--brand);background:var(--brand-soft)}
-.stage.cur .n{color:var(--brand)}
-.item{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
-.item .ic{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;background:var(--brand-soft)}
-.item .bd{flex:1;min-width:0}
-.item .t{font-weight:600;font-size:16px;line-height:1.4}
-.item .m{font-size:13px;color:var(--muted);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.star{flex:none;font-size:20px;color:#d8ccc3;line-height:1;padding:4px}
-.star.on{color:#f0a52e}
-.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;font-weight:600;line-height:1.6}
-.b-stage{background:var(--brand-soft);color:var(--brand)}
-.b-topic{background:#eef3f8;color:#4a6b86}
-.b-sample{background:#eee;color:#777}
-.g-A{background:#e6f6ec;color:var(--green)}
-.g-B{background:#e8f1fb;color:var(--blue)}
-.g-C{background:#fff3df;color:var(--amber)}
-.g-D{background:#fde9e6;color:var(--red)}
-.h1{font-size:22px;line-height:1.4;margin:10px 0 8px}
-.back{display:inline-block;font-size:15px;margin:12px 0 0}
-.block{margin-top:14px}
-.block h4{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:6px}
-.block ol,.block ul{padding-left:22px}
-.block li{margin:4px 0}
+.brand{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;font-size:15px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--marker);display:inline-block}
+.who{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:12px;font-size:15px;color:var(--accent);background:var(--accent-soft)}
+.who svg{width:18px;height:18px}
+
+/* ===== 卡片与分组列表 ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 8px 10px 16px;cursor:pointer}
+.row + .row{border-top:1px solid var(--line)}
+.row:active{background:var(--field)}
+.row .bd{flex:1;min-width:0}
+.row .t{font-weight:600;font-size:17px;line-height:1.35}
+.row .m{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:4px;font-size:13px;color:var(--muted)}
+.row .m a{color:var(--muted)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 10px}
+.sec-h h2{font-size:20px;font-weight:600}
+.sec-h a{font-size:15px}
+.empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:15px;line-height:1.6}
+
+/* ===== 首页：今日卡片 + 成长刻度 ===== */
+.today{padding-top:4px}
+.today .eyebrow{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.today h1{font-size:28px;line-height:1.25;margin:4px 0 2px;font-weight:700;letter-spacing:-.01em}
+.today h1 b{color:var(--accent)}
+.today .sub{font-size:15px;color:var(--muted)}
+.rail{margin-top:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail-in{display:flex;position:relative;min-width:max-content;padding:0 4px}
+.rail-in::before{content:"";position:absolute;left:16px;right:16px;top:21px;height:2px;background:var(--line)}
+.tick{position:relative;flex:0 0 auto;min-width:80px;min-height:60px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 6px;color:var(--ink)}
+.tick .dot{position:relative;z-index:1;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid #B5BDB7;margin-top:4px}
+.tick .n{font-size:15px;font-weight:600;line-height:1.2}
+.tick .c{font-size:12px;color:var(--muted);line-height:1.2}
+.tick.cur .dot,.tick.next .dot{background:var(--marker);border-color:var(--marker);width:18px;height:18px;margin-top:1px;box-shadow:0 0 0 4px color-mix(in srgb,var(--marker) 35%,transparent)}
+.tick.next .dot{background:var(--card);border-style:dashed;border-color:var(--marker)}
+.tick.cur .n,.tick.next .n{color:var(--accent)}
+.tick.cur .c{color:var(--accent)}
+
+/* ===== 标签 ===== */
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;line-height:1.5;padding:1px 8px;border-radius:999px;background:var(--field);color:var(--muted)}
+.chip.stage{background:var(--accent-soft);color:var(--accent)}
+.gA{background:var(--gA-bg);color:var(--gA-fg)}.gB{background:var(--gB-bg);color:var(--gB-fg)}.gC{background:var(--gC-bg);color:var(--gC-fg)}.gD{background:var(--gD-bg);color:var(--gD-fg)}
+.chip.sample{background:var(--field);color:var(--muted);font-weight:500}
+
+/* ===== 收藏按钮 ===== */
+.star{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:var(--muted)}
+.star svg{width:24px;height:24px}
+.star.on{color:var(--star)}
+.star:active{background:var(--field)}
+
+/* ===== 详情页 ===== */
+.back{display:inline-flex;align-items:center;gap:2px;min-height:44px;margin:4px 0 0 -8px;padding:0 8px 0 4px;border-radius:10px;font-size:15px}
+.back svg{width:22px;height:22px}
+.h1{font-size:28px;line-height:1.25;font-weight:700;margin:2px 0 10px;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.block h2{font-size:15px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.block + .block{margin-top:18px}
 .block p{white-space:pre-wrap}
-.cred{display:flex;gap:10px;align-items:flex-start;background:#faf7f4;border-radius:10px;padding:12px}
-.cred .g{font-size:13px;color:var(--muted);flex:none;width:88px}
-details summary{cursor:pointer;color:var(--muted);font-size:14px;padding:6px 0}
-details p{font-size:14px;color:#5c534e;margin-top:4px}
-.src{font-size:14px;color:#5c534e}
-.group h3{font-size:15px;color:var(--muted);margin:16px 0 8px}
-.input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}
-.input:focus{border-color:var(--brand)}
-select.input{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a7f78' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;color:#5c534e}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:15px}
-.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.empty{text-align:center;color:var(--muted);padding:36px 16px;font-size:15px}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.block ol{padding-left:1.4em}
+.block li{margin:6px 0;padding-left:4px}
+.block li::marker{color:var(--accent);font-weight:600}
+.cred{display:flex;gap:12px;align-items:flex-start;background:var(--field);border-radius:12px;padding:12px;margin-top:18px}
+.cred .k{flex:none;width:88px;font-size:13px;color:var(--muted);padding-top:2px}
+.cred .v{font-size:15px}
+.src{font-size:15px}
+.src a{display:inline-flex;align-items:center;gap:4px;margin-top:6px;min-height:32px}
+details{margin-top:14px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--accent)}
+summary::-webkit-details-marker{display:none}
+summary svg{width:18px;height:18px;transition:transform .2s}
+details[open] summary svg{transform:rotate(90deg)}
+details p{font-size:15px;color:var(--muted);margin-top:4px}
+.actions{display:flex;gap:10px}
+.btn{flex:1;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;font-size:17px;font-weight:600;background:var(--accent);color:var(--on-accent);padding:0 16px}
+.btn svg{width:20px;height:20px}
+.btn.sec{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+
+/* ===== 搜索 ===== */
+.field{display:flex;align-items:center;gap:8px;background:var(--field);border-radius:12px;min-height:46px;padding:0 12px}
+.field svg{width:20px;height:20px;color:var(--muted);flex:none}
+.field input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:17px;color:var(--ink);outline:none}
+.field input::placeholder{color:var(--muted)}
+.field .clear{width:36px;height:36px;display:none;align-items:center;justify-content:center;border-radius:50%;color:var(--muted);background:#B5BDB7}
+.field .clear.show{display:inline-flex}
+.scope{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.pill.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pill.sel{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+select.pill{appearance:none;padding-right:34px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235B6660' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center}
+.result-n{font-size:13px;color:var(--muted);margin:8px 0 10px}
+
+/* ===== 我的 ===== */
+.me-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.me-head .k{font-size:13px;color:var(--muted)}
+.me-head .v{font-size:22px;font-weight:700}
+.mini{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:15px;font-weight:600;display:inline-flex;align-items:center}
+.link-row{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 8px 6px 16px}
+.link-row + .link-row{border-top:1px solid var(--line)}
+.link-row .u{flex:1;min-width:0}
+.link-row .u .nm{font-weight:600}
+.link-row .u .l{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* ===== 底部标签栏 ===== */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabbar .in{max-width:720px;margin:0 auto;display:flex}
-.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 0 6px;color:var(--muted);font-size:11px;gap:2px}
-.tabbar a span{display:block}
-.tabbar a .i{font-size:20px;line-height:1.2}
-.tabbar a.on{color:var(--brand)}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:flex;align-items:flex-end}
-.sheet .box{background:#fff;width:100%;max-width:720px;margin:0 auto;border-radius:18px 18px 0 0;padding:20px 16px 28px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
-.sheet h3{font-size:18px;margin-bottom:4px}
-.sheet p{font-size:14px;color:var(--muted);margin-bottom:14px}
-.members{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.members button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 6px;font-size:15px}
-.members button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);font-weight:600}
-.links .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.links .li:last-child{border-bottom:0}
-.links .nm{flex:1;min-width:0}
-.links .nm span{display:block}
-.links .nm .u{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.copy{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:13px;color:var(--brand)}
-.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(40,30,25,.9);color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;color:var(--muted);font-size:12px;font-weight:500}
+.tabbar a svg{width:26px;height:26px}
+.tabbar a.on{color:var(--accent)}
+
+/* ===== 底部弹层（身份选择） ===== */
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4);display:none}
+.sheet.show{display:block}
+.sheet .box{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;background:var(--card);border-radius:18px 18px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .25s;touch-action:none}
+.sheet.in .box{transform:translateY(0)}
+.grabber{width:36px;height:5px;border-radius:3px;background:#B5BDB7;margin:6px auto 10px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.sheet-head h2{font-size:20px;font-weight:600}
+.sheet-head .cancel{min-height:44px;padding:0 8px;margin-left:-8px;color:var(--accent);font-size:17px}
+.sheet p{font-size:15px;color:var(--muted)}
+.members{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.members button{min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:17px;font-weight:600}
+.members button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+
+/* ===== 状态与反馈 ===== */
+.sk{background:var(--field);border-radius:12px;height:64px;margin-bottom:12px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
-@media (min-width:600px){.stage-grid{grid-template-columns:repeat(5,1fr)}.members{grid-template-columns:repeat(6,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (min-width:600px){.members{grid-template-columns:repeat(6,1fr)}}
 </style>
 </head>
 <body>
 
-<!-- ===== 顶部导航 ===== -->
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="#/"><span class="dot"></span><span id="siteTitle">锦宝育儿知识库</span></a>
-    <a href="#/me" id="who" style="font-size:14px;color:var(--muted)"></a>
+    <a class="brand" href="#/"><i aria-hidden="true"></i><span id="siteTitle">锦宝育儿知识库</span></a>
+    <button class="who" id="who" onclick="openSheet()"></button>
   </div>
 </header>
 
-<!-- ===== 页面主体 ===== -->
-<main id="view" class="wrap"><div class="empty">加载中…</div></main>
+<main id="view" class="wrap" aria-live="polite"></main>
 
-<!-- ===== 底部导航 ===== -->
-<nav class="tabbar">
+<nav class="tabbar" aria-label="主导航">
   <div class="in">
-    <a href="#/" data-tab="home"><span class="i">🏠</span><span>首页</span></a>
-    <a href="#/search" data-tab="search"><span class="i">🔍</span><span>搜索</span></a>
-    <a href="#/me" data-tab="me"><span class="i">👤</span><span>我的</span></a>
+    <a href="#/" data-tab="home"><span id="i-home"></span><span>首页</span></a>
+    <a href="#/search" data-tab="search"><span id="i-search"></span><span>搜索</span></a>
+    <a href="#/me" data-tab="me"><span id="i-me"></span><span>我的</span></a>
   </div>
 </nav>
 
-<!-- ===== 身份选择弹层 ===== -->
-<div class="sheet" id="sheet" style="display:none" onclick="if(event.target===this)this.style.display='none'">
-  <div class="box">
-    <h3><span>你是哪一位？</span></h3>
-    <p><span>选一次即可，下次打开会自动记住。</span></p>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="box" id="sheetBox">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">你是哪一位？</h2>
+      <button class="cancel" onclick="closeSheet()">先不选</button>
+    </div>
+    <p>选一次即可，这台手机会记住。</p>
     <div class="members" id="sheetMembers"></div>
   </div>
 </div>
-<div class="toast" id="toast"><span></span></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
+/* ===== 图标（统一线性风格） ===== */
+const I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>',
+  me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>',
+  star:(on)=>on?'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5H5V5h5"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+document.getElementById('i-home').innerHTML = I.home;
+document.getElementById('i-search').innerHTML = I.search;
+document.getElementById('i-me').innerHTML = I.me;
+
 /* ===== 状态与工具 ===== */
 const S = { data:null, member:null, favs:[], q:'', fs:'', ft:'' };
 const LS_M = 'kb_member', LS_F = 'kb_favs';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GRADE = { A:'A 权威', B:'B 可信', C:'C 参考', D:'D 存疑' };
+const PAIR = location.pathname.replace(/index\.html$/, '');
 
-function toast(msg){ const t=$('#toast'); t.firstElementChild.textContent=msg; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),1600); }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),1600); }
 
-/* ===== 数据加载 ===== */
+/* ===== 数据 ===== */
 async function loadData(){
   const r = await fetch('data.json?t=' + Date.now(), { cache:'no-store' });
   if(!r.ok) throw new Error(r.status);
   S.data = await r.json();
 }
+function stageById(id){ return S.data.stages.find(s => s.id === id); }
+function topicById(id){ return S.data.topics.find(t => t.id === id); }
+function published(){ return S.data.entries.filter(e => e.status === 'published'); }
+function byStage(id){ return published().filter(e => e.stage === id); }
 
 /* ===== 身份 ===== */
 function memberName(id){ const m = S.data.members.find(m => m.id === id); return m ? m.name : ''; }
-function memberLink(id){ return location.origin + location.pathname.replace(/index\.html$/,'') + '?u=' + id; }
-function pickMember(id){
-  localStorage.setItem(LS_M, id); S.member = id;
-  $('#sheet').style.display = 'none'; render();
-}
-function openSheet(){ renderSheet(); $('#sheet').style.display = 'flex'; }
+function memberLink(id){ return location.origin + PAIR + '?u=' + id; }
+function pickMember(id){ localStorage.setItem(LS_M, id); S.member = id; closeSheet(); render(); }
+function openSheet(){ renderSheet(); const s=$('#sheet'); s.classList.add('show'); requestAnimationFrame(()=>s.classList.add('in')); }
+function closeSheet(){ const s=$('#sheet'); s.classList.remove('in'); setTimeout(()=>s.classList.remove('show'), 250); }
 function renderSheet(){
   $('#sheetMembers').innerHTML = S.data.members.map(m =>
     `<button class="${m.id===S.member?'on':''}" onclick="pickMember('${esc(m.id)}')"><span>${esc(m.name)}</span></button>`).join('');
 }
+$('#sheet').addEventListener('click', e => { if(e.target === e.currentTarget) closeSheet(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet(); });
+/* 下拉关闭：拖动抓手向下滑即关闭 */
+(function(){
+  let y0 = 0, dy = 0, on = false;
+  const box = $('#sheetBox');
+  box.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; dy = 0; on = true; }, {passive:true});
+  box.addEventListener('touchmove', e => { if(!on) return; dy = Math.max(0, e.touches[0].clientY - y0); box.style.transform = 'translateY(' + dy + 'px)'; }, {passive:true});
+  box.addEventListener('touchend', () => { on = false; box.style.transform = ''; if(dy > 80) closeSheet(); });
+})();
 
 /* ===== 收藏 ===== */
 function isFav(id){ return S.favs.includes(id); }
@@ -165,22 +266,18 @@ function toggleFav(id, ev){
   if(ev) ev.stopPropagation();
   S.favs = isFav(id) ? S.favs.filter(x => x !== id) : S.favs.concat(id);
   localStorage.setItem(LS_F, JSON.stringify(S.favs));
+  toast(isFav(id) ? '已收藏' : '已取消收藏');
   render();
 }
 
-/* ===== 月龄计算 ===== */
+/* ===== 月龄 ===== */
 function ageInfo(){
   const b = new Date(S.data.site.birthday + 'T00:00:00'); const now = new Date();
   let months = (now.getFullYear() - b.getFullYear()) * 12 + (now.getMonth() - b.getMonth());
   const anchor = new Date(b); anchor.setMonth(b.getMonth() + months);
   if(anchor > now){ months--; anchor.setMonth(anchor.getMonth() - 1); }
-  const days = Math.floor((now - anchor) / 86400000);
-  return { months, days };
+  return { months, days: Math.floor((now - anchor) / 86400000) };
 }
-function stageById(id){ return S.data.stages.find(s => s.id === id); }
-function topicById(id){ return S.data.topics.find(t => t.id === id); }
-function published(){ return S.data.entries.filter(e => e.status === 'published'); }
-/* 当前月龄对应的阶段；若未到第一个阶段，则返回下一个阶段及剩余天数 */
 function stageNow(){
   const { months } = ageInfo();
   const cur = S.data.stages.find(s => months >= s.from && months < s.to);
@@ -191,155 +288,137 @@ function stageNow(){
   return { cur:null, next, leftDays };
 }
 
-/* ===== 页面片段 ===== */
-function entryItem(e){
+/* ===== 片段 ===== */
+function gradeChip(g){ return `<span class="chip g${esc(g||'C')}"><span>${esc(GRADE[g] || '未评级')}</span></span>`; }
+function rowItem(e){
   const st = stageById(e.stage);
-  return `<div class="card item" onclick="location.hash='#/entry/${esc(e.id)}'">
-    <div class="ic"><span>📌</span></div>
+  return `<div class="row" role="link" tabindex="0" onclick="location.hash='#/entry/${esc(e.id)}'" onkeydown="if(event.key==='Enter')location.hash='#/entry/${esc(e.id)}'">
     <div class="bd">
       <div class="t"><span>${esc(e.title)}</span></div>
-      <div class="m">
-        ${st ? `<span class="badge b-stage"><span>${esc(st.name)}</span></span>` : ''}
-        ${e.sample ? '<span class="badge b-sample"><span>示例</span></span>' : ''}
-        <span>${esc((e.topics||[]).map(topicById).filter(Boolean).map(t=>t.name).join(' · '))}</span>
-      </div>
+      <div class="m">${gradeChip((e.credibility||{}).grade)}${st ? `<span>${esc(st.name)}</span>` : ''}<span>${esc((e.topics||[]).map(topicById).filter(Boolean).map(t=>t.name).join(' · '))}</span>${e.sample ? '<span class="chip sample"><span>示例</span></span>' : ''}</div>
     </div>
-    <button class="star ${isFav(e.id)?'on':''}" onclick="toggleFav('${esc(e.id)}',event)" aria-label="收藏"><span>${isFav(e.id)?'★':'☆'}</span></button>
+    <button class="star ${isFav(e.id)?'on':''}" aria-label="${isFav(e.id)?'取消收藏':'收藏'}" onclick="toggleFav('${esc(e.id)}',event)">${I.star(isFav(e.id))}</button>
   </div>`;
 }
-function topicIcon(id){ return ({feeding:'🍼',sleep:'😴',illness:'🩺',motor:'🏃',edu:'🧩',safety:'🛡️',gear:'🧺'})[id] || '📌'; }
-function entryList(list){
-  if(!list.length) return '<div class="empty"><span>这个分类下还没有内容</span></div>';
-  return list.map(entryItem).join('');
-}
+function listBlock(list, emptyText){ return list.length ? `<div class="list">${list.map(rowItem).join('')}</div>` : `<div class="card empty"><span>${emptyText}</span></div>`; }
+function skeleton(){ return '<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; }
 
-/* ===== 视图：首页 ===== */
+/* ===== 首页 ===== */
 function viewHome(){
   const { cur, next, leftDays } = stageNow();
   const { months, days } = ageInfo();
   const all = published();
-  const latest = all.slice().sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||''));
   const target = cur || next;
-  const targetList = target ? all.filter(e => e.stage === target.id) : [];
+  const targetList = target ? byStage(target.id) : [];
+  const shown = new Set(targetList.map(e => e.id));
+  const latest = all.filter(e => !shown.has(e.id)).sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||'')).slice(0, 6);
+  const title = cur ? `现在是<b>${esc(cur.name)}</b>` : (next ? `再过 <b>${leftDays}</b> 天满 ${next.from} 个月` : '');
+  const sub = cur ? (targetList.length ? `这个阶段有 ${targetList.length} 条内容` : '这个阶段还没有内容')
+                  : (next ? `可以先了解即将到来的${esc(next.name)}` : '');
+  const emptyText = cur ? '这个阶段还没有内容。<br>爸爸把抖音链接发给豆包，审核通过后会出现在这里。'
+                       : `还没有人整理过${esc(next ? next.name : '这个阶段')}的内容。<br>爸爸把抖音链接发给豆包，审核通过后会出现在这里。`;
   return `
-  <div class="card hero">
-    <div class="row"><span class="hello"><span>你好，${esc(memberName(S.member))}</span></span><span class="age"><span>${esc(S.data.site.babyName)} ${months} 个月 ${days} 天</span></span></div>
-    <h2><span>${cur ? '当前月龄：' : '即将进入：'}${esc(target ? target.name : '')}</span></h2>
-    <p><span>${cur ? '以下是这个阶段的内容' : (next ? '再过 ' + leftDays + ' 天满 ' + next.from + ' 个月，可以先了解' : '')}</span></p>
-  </div>
-  ${targetList.length ? entryList(targetList) : `<div class="card" style="color:var(--muted);font-size:15px"><span>这个阶段还没有内容${cur ? '' : '，发布后会显示在这里'}。</span></div>`}
-  <div class="search-bar" onclick="location.hash='#/search'"><span>🔍</span><span>搜索育儿知识，比如：辅食、夜醒、发烧</span></div>
-  <div class="sec"><span>按月龄查看</span></div>
-  <div class="stage-grid">${S.data.stages.map(s => {
-    const n = all.filter(e => e.stage === s.id).length;
-    const isCur = cur && cur.id === s.id, isNext = !cur && next && next.id === s.id;
-    return `<a class="stage ${isCur?'cur':''}" href="#/stage/${esc(s.id)}"><span class="n">${esc(s.name)}</span><span class="c">${isCur?'当前':(isNext?'即将进入':(n ? n + ' 条' : '暂无'))}</span></a>`;
-  }).join('')}</div>
-  <div class="sec"><span>最新内容</span><a href="#/search"><span>查看全部</span></a></div>
-  ${latest.length ? entryList(latest.slice(0, 8)) : '<div class="empty"><span>还没有发布的内容</span></div>'}
-  ${latest.length > 8 ? `<div style="text-align:center;margin-top:10px"><button class="btn ghost" onclick="location.hash='#/search'"><span>查看全部 ${latest.length} 条</span></button></div>` : ''}`;
+  <section class="card today" aria-label="锦宝的月龄">
+    <div class="eyebrow">${esc(S.data.site.babyName)} · ${months} 个月 ${days} 天</div>
+    <h1>${title}</h1>
+    <div class="sub"><span>${sub}</span></div>
+    <div class="rail" aria-label="按月龄查看">
+      <div class="rail-in">${S.data.stages.map(s => {
+        const n = byStage(s.id).length;
+        const cls = cur && cur.id === s.id ? 'cur' : (!cur && next && next.id === s.id ? 'next' : '');
+        return `<a class="tick ${cls}" href="#/stage/${esc(s.id)}" ${cls ? 'aria-current="true"' : ''}><span class="dot" aria-hidden="true"></span><span class="n">${esc(s.name)}</span><span class="c">${n ? n + ' 条' : '暂无'}</span></a>`;
+      }).join('')}</div>
+    </div>
+  </section>
+  ${target ? `<div class="sec-h"><h2>${cur ? '现在值得看' : `即将进入 · 可以先看`}</h2>${targetList.length ? `<a href="#/stage/${esc(target.id)}">全部 ${targetList.length} 条</a>` : ''}</div>${listBlock(targetList, emptyText)}` : ''}
+  ${latest.length ? `<div class="sec-h"><h2>最近更新</h2><a href="#/search">查看全部</a></div>${listBlock(latest, '')}` : ''}`;
 }
 
-/* ===== 视图：某个月龄 ===== */
+/* ===== 月龄页 ===== */
 function viewStage(id){
   const st = stageById(id); if(!st) return viewHome();
-  const list = published().filter(e => e.stage === id);
+  const list = byStage(id);
   const groups = {};
   list.forEach(e => (e.topics && e.topics.length ? e.topics : ['_']).forEach(t => { (groups[t] = groups[t] || []).push(e); }));
   return `
-  <a class="back" href="#/"><span>← 返回首页</span></a>
-  <h1 class="h1"><span>${esc(st.name)}</span></h1>
-  ${list.length === 0 ? '<div class="empty"><span>这个阶段还没有内容</span></div>' : ''}
-  ${Object.keys(groups).map(t => `<div class="group"><h3><span>${esc(topicById(t) ? topicById(t).name : '其他')} · ${groups[t].length} 条</span></h3>${entryList(groups[t])}</div>`).join('')}`;
+  <a class="back" href="#/">${I.back}<span>首页</span></a>
+  <h1 class="h1">${esc(st.name)}</h1>
+  <div class="muted" style="font-size:15px;margin-bottom:14px">${list.length ? `${list.length} 条内容，按主题分组` : ''}</div>
+  ${list.length === 0 ? `<div class="card empty"><span>${esc(st.name)}还没有内容。<br>爸爸把抖音链接发给豆包，审核通过后会出现在这里。</span></div>` : ''}
+  ${Object.keys(groups).map(t => `<div class="sec-h"><h2>${esc(topicById(t) ? topicById(t).name : '其他')}</h2><span class="muted" style="font-size:13px">${groups[t].length} 条</span></div>${listBlock(groups[t], '')}`).join('')}`;
 }
 
-/* ===== 视图：条目详情 ===== */
+/* ===== 详情页 ===== */
 function viewEntry(id){
   const e = S.data.entries.find(x => x.id === id && x.status === 'published'); if(!e) return viewHome();
   const st = stageById(e.stage), g = e.credibility || {}, src = e.source || {};
   return `
-  <a class="back" href="#/stage/${esc(e.stage)}"><span>← 返回${esc(st ? st.name : '列表')}</span></a>
-  <h1 class="h1"><span>${esc(e.title)}</span></h1>
-  <div class="m" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
-    ${st ? `<span class="badge b-stage"><span>${esc(st.name)}</span></span>` : ''}
-    ${(e.topics||[]).map(t => `<span class="badge b-topic"><span>${esc(topicById(t) ? topicById(t).name : t)}</span></span>`).join('')}
-    <span class="badge g-${esc(g.grade||'C')}"><span>${esc(GRADE[g.grade] || '未评级')}</span></span>
-    ${e.sample ? '<span class="badge b-sample"><span>示例数据</span></span>' : ''}
+  <a class="back" href="#/stage/${esc(e.stage)}">${I.back}<span>${esc(st ? st.name : '返回')}</span></a>
+  <h1 class="h1">${esc(e.title)}</h1>
+  <div class="meta">${gradeChip(g.grade)}${(e.topics||[]).map(t => `<span class="chip"><span>${esc(topicById(t) ? topicById(t).name : t)}</span></span>`).join('')}${e.sample ? '<span class="chip sample"><span>示例数据</span></span>' : ''}</div>
+  <div class="card">
+    <div class="block"><h2>核心观点</h2><p>${esc(e.summary)}</p></div>
+    ${e.steps && e.steps.length ? `<div class="block"><h2>具体做法</h2><ol>${e.steps.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol></div>` : ''}
+    ${e.cautions ? `<div class="block"><h2>注意事项</h2><p>${esc(e.cautions)}</p></div>` : ''}
+    <div class="cred"><div class="k">可信度依据</div><div class="v">${esc(g.basis || '暂无说明')}</div></div>
   </div>
   <div class="card">
-    <div class="block" style="margin-top:0"><h4><span>核心观点</span></h4><p><span>${esc(e.summary)}</span></p></div>
-    ${e.steps && e.steps.length ? `<div class="block"><h4><span>具体做法</span></h4><ol>${e.steps.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol></div>` : ''}
-    ${e.cautions ? `<div class="block"><h4><span>注意事项</span></h4><p><span>${esc(e.cautions)}</span></p></div>` : ''}
-    <div class="block cred">
-      <span class="g"><span>可信度依据</span></span>
-      <p style="flex:1;font-size:14px"><span>${esc(g.basis || '暂无说明')}</span></p>
+    <div class="block"><h2>来源</h2>
+      <p class="src">${esc(src.platform || '')}${src.author ? ' · ' + esc(src.author) : ''}${src.date ? ' · ' + esc(src.date) : ''}</p>
+      ${src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">打开原视频 ${I.ext}</a>` : ''}
     </div>
+    ${e.rawSummary ? `<details><summary>${I.chev}<span>AI 整理的原文摘要</span></summary><p>${esc(e.rawSummary)}</p></details>` : ''}
   </div>
-  <div class="card">
-    <div class="block" style="margin-top:0"><h4><span>来源</span></h4>
-      <p class="src"><span>${esc(src.platform || '')}${src.author ? ' · ' + esc(src.author) : ''}${src.date ? ' · ' + esc(src.date) : ''}</span></p>
-      ${src.url ? `<p style="margin-top:6px"><a href="${esc(src.url)}" target="_blank" rel="noopener"><span>打开原视频 ↗</span></a></p>` : ''}
-    </div>
-    ${e.rawSummary ? `<div class="block"><details><summary><span>AI 整理的原文摘要</span></summary><p><span>${esc(e.rawSummary)}</span></p></details></div>` : ''}
-  </div>
-  <div style="display:flex;gap:10px;margin-top:4px">
-    <button class="btn ghost" style="flex:1" onclick="toggleFav('${esc(e.id)}')"><span>${isFav(e.id) ? '★ 已收藏' : '☆ 收藏'}</span></button>
-    <button class="btn ghost" style="flex:1" onclick="copyText(location.href)"><span>复制链接</span></button>
+  <div class="actions">
+    <button class="btn sec" onclick="toggleFav('${esc(e.id)}')">${I.star(isFav(e.id))}<span>${isFav(e.id) ? '已收藏' : '收藏'}</span></button>
+    <button class="btn sec" onclick="copyText(location.href)">${I.link}<span>复制链接</span></button>
   </div>`;
 }
 
-/* ===== 视图：搜索 ===== */
+/* ===== 搜索 ===== */
 function runSearch(){
-  S.q = $('#q').value.trim(); S.fs = $('#fs').value;
+  const q = $('#q'); if(!q) return;
+  S.q = q.value.trim(); S.fs = $('#fs').value;
+  $('#clr').classList.toggle('show', !!S.q);
   const ql = S.q.toLowerCase();
   const list = published().filter(e => {
     if(S.fs && e.stage !== S.fs) return false;
     if(S.ft && !(e.topics||[]).includes(S.ft)) return false;
     if(!ql) return true;
-    const hay = [e.title, e.summary, e.cautions, e.rawSummary].concat(e.steps||[]).concat((e.topics||[]).map(t => topicById(t) ? topicById(t).name : t)).join(' ').toLowerCase();
-    return hay.includes(ql);
+    return [e.title, e.summary, e.cautions, e.rawSummary].concat(e.steps||[]).concat((e.topics||[]).map(t => topicById(t) ? topicById(t).name : t)).join(' ').toLowerCase().includes(ql);
   });
-  const box = $('#results');
-  box.innerHTML = (S.q || S.fs || S.ft) ? `<div class="m" style="font-size:13px;color:var(--muted);margin-bottom:10px"><span>找到 ${list.length} 条</span></div>` + entryList(list)
-    : `<div class="sec"><span>全部内容</span><span style="font-weight:400;color:var(--muted)"><span>${list.length} 条</span></span></div>` + entryList(list);
+  $('#count').textContent = (S.q || S.fs || S.ft) ? `找到 ${list.length} 条` : `全部 ${list.length} 条`;
+  $('#results').innerHTML = listBlock(list, S.q ? `没有找到和“${esc(S.q)}”相关的内容，换个词试试。` : '这个筛选条件下还没有内容。');
 }
-function setTopic(id){
-  S.ft = S.ft === id ? '' : id;
-  document.querySelectorAll('[data-topic]').forEach(b => b.classList.toggle('on', b.dataset.topic === S.ft));
-  runSearch();
-}
+function setTopic(id){ S.ft = S.ft === id ? '' : id; document.querySelectorAll('[data-topic]').forEach(b => b.classList.toggle('sel', b.dataset.topic === S.ft)); runSearch(); }
+function clearQ(){ const q = $('#q'); q.value = ''; runSearch(); q.focus(); }
 function viewSearch(){
-  const params = new URLSearchParams(location.hash.split('?')[1] || '');
-  const q = params.get('q') || '';
+  const q = new URLSearchParams(location.hash.split('?')[1] || '').get('q') || '';
   return `
-  <h1 class="h1" style="margin-top:16px"><span>搜索</span></h1>
-  <input class="input" id="q" placeholder="输入关键词，比如：辅食、夜醒、发烧" value="${esc(q)}" oninput="runSearch()">
-  <select class="input" id="fs" style="margin-top:10px" onchange="runSearch()">
-    <option value="">全部月龄</option>
-    ${S.data.stages.map(s => `<option value="${esc(s.id)}"><span>${esc(s.name)}</span></option>`).join('')}
-  </select>
-  <div class="chips">${S.data.topics.map(t => `<button class="chip" data-topic="${esc(t.id)}" onclick="setTopic('${esc(t.id)}')"><span>${topicIcon(t.id)} ${esc(t.name)}</span></button>`).join('')}</div>
+  <h1 class="h1" style="margin-top:12px">搜索</h1>
+  <div class="field">${I.search}<input id="q" type="search" placeholder="辅食、夜醒、发烧…" value="${esc(q)}" oninput="runSearch()" aria-label="搜索育儿知识"><button class="clear" id="clr" onclick="clearQ()" aria-label="清除">${I.x}</button></div>
+  <div class="scope">
+    <select class="pill" id="fs" onchange="runSearch()" aria-label="按月龄筛选"><option value="">全部月龄</option>${S.data.stages.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select>
+    ${S.data.topics.map(t => `<button class="pill" data-topic="${esc(t.id)}" onclick="setTopic('${esc(t.id)}')">${esc(t.name)}</button>`).join('')}
+  </div>
+  <div class="result-n" id="count"></div>
   <div id="results"></div>`;
 }
 
-/* ===== 视图：我的 ===== */
+/* ===== 我的 ===== */
 function viewMe(){
   const favs = S.favs.map(id => S.data.entries.find(e => e.id === id && e.status === 'published')).filter(Boolean);
   return `
-  <h1 class="h1" style="margin-top:16px"><span>我的</span></h1>
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <div><div style="font-size:13px;color:var(--muted)"><span>当前身份</span></div><div style="font-size:18px;font-weight:700"><span>${esc(memberName(S.member))}</span></div></div>
-      <button class="btn ghost" onclick="openSheet()"><span>切换</span></button>
-    </div>
+  <h1 class="h1" style="margin-top:12px">我的</h1>
+  <div class="card me-head">
+    <div><div class="k">这台手机的身份</div><div class="v">${esc(memberName(S.member))}</div></div>
+    <button class="mini" onclick="openSheet()">切换</button>
   </div>
-  <div class="sec"><span>我的收藏</span><span style="font-weight:400;color:var(--muted)"><span>${favs.length} 条 · 保存在本手机</span></span></div>
-  ${favs.length ? entryList(favs) : '<div class="card" style="color:var(--muted);font-size:15px"><span>还没有收藏。看到有用的内容，点亮右侧的星标即可。</span></div>'}
-  <div class="sec"><span>家人专属链接</span></div>
-  <div class="card links">
-    ${S.data.members.map(m => `<div class="li"><div class="nm"><span>${esc(m.name)}</span><span class="u">${esc(memberLink(m.id))}</span></div><button class="copy" onclick="copyText('${esc(memberLink(m.id))}')"><span>复制</span></button></div>`).join('')}
-  </div>
-  <p style="font-size:12px;color:var(--muted);margin-top:4px"><span>把对应的链接发给家人，对方点开后手机会记住身份，以后不用再选。</span></p>`;
+  <div class="sec-h"><h2>我的收藏</h2><span class="muted" style="font-size:13px">${favs.length} 条</span></div>
+  ${listBlock(favs, '还没有收藏。看到有用的内容，点亮右侧的星标即可。')}
+  <div class="sec-h"><h2>家人专属链接</h2></div>
+  <div class="list">${S.data.members.map(m => `<div class="link-row"><div class="u"><div class="nm">${esc(m.name)}</div><div class="l">${esc(memberLink(m.id))}</div></div><button class="mini" onclick="copyText('${esc(memberLink(m.id))}')">复制</button></div>`).join('')}</div>
+  <p class="note">把对应的链接发给家人，对方点开后手机会记住身份。收藏只保存在各自的手机上。</p>`;
 }
 
 /* ===== 复制 ===== */
@@ -348,11 +427,9 @@ async function copyText(t){
   catch(e){ window.prompt('请手动复制下面的链接：', t); }
 }
 
-/* ===== 路由与渲染 ===== */
+/* ===== 路由 ===== */
 function route(){
-  const h = location.hash.replace(/^#\/?/, '');
-  const [path] = h.split('?');
-  const parts = path.split('/').filter(Boolean);
+  const parts = location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
   if(parts[0] === 'stage' && parts[1]) return ['stage', parts[1]];
   if(parts[0] === 'entry' && parts[1]) return ['entry', parts[1]];
   if(parts[0] === 'search') return ['search'];
@@ -362,32 +439,33 @@ function route(){
 function render(){
   if(!S.data) return;
   const [page, arg] = route();
-  $('#who').textContent = S.member ? memberName(S.member) : '选择身份';
-  document.querySelectorAll('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === page));
+  $('#who').innerHTML = I.me + '<span>' + esc(S.member ? memberName(S.member) : '选择身份') + '</span>';
+  document.querySelectorAll('[data-tab]').forEach(a => { const on = a.dataset.tab === page; a.classList.toggle('on', on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   const v = $('#view');
   if(page === 'home') v.innerHTML = viewHome();
   else if(page === 'stage') v.innerHTML = viewStage(arg);
   else if(page === 'entry') v.innerHTML = viewEntry(arg);
   else if(page === 'search'){ v.innerHTML = viewSearch(); runSearch(); }
   else v.innerHTML = viewMe();
+  if(page === 'home'){ const c = document.querySelector('.tick.cur, .tick.next'); if(c) c.scrollIntoView({ inline:'center', block:'nearest' }); }
   if(page !== 'search') window.scrollTo(0, 0);
 }
 
 /* ===== 启动 ===== */
 async function boot(){
+  $('#view').innerHTML = skeleton();
   const u = new URLSearchParams(location.search).get('u');
   if(u){ localStorage.setItem(LS_M, u); history.replaceState(null, '', location.pathname + location.hash); }
   S.member = localStorage.getItem(LS_M);
   try { S.favs = JSON.parse(localStorage.getItem(LS_F) || '[]'); } catch(e){ S.favs = []; }
   try { await loadData(); } catch(e){
-    $('#view').innerHTML = '<div class="empty"><span>内容加载失败，请检查网络。</span><br><button class="btn" style="margin-top:12px" onclick="boot()"><span>重试</span></button></div>';
+    $('#view').innerHTML = '<div class="card empty"><span>内容加载失败，请检查网络后重试。</span><br><button class="btn" style="margin-top:12px" onclick="boot()"><span>重试</span></button></div>';
     return;
   }
-  $('#siteTitle').textContent = S.data.site.title;
-  document.title = S.data.site.title;
+  $('#siteTitle').textContent = S.data.site.title; document.title = S.data.site.title;
   window.addEventListener('hashchange', render);
-  if(!S.member || !memberName(S.member)) openSheet();
   render();
+  if(!S.member || !memberName(S.member)) openSheet();
 }
 boot();
 </script>
