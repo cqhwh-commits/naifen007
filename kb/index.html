@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F3F5F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
-<title>锦宝育儿知识库</title>
+<title>锦宝成长知识库</title>
 <style>
 /* ===== 设计变量（语义色，按角色命名） ===== */
 :root{color-scheme:light dark;
@@ -173,7 +173,7 @@ select.pill{appearance:none;padding-right:34px;background:var(--card) url("data:
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#/"><i aria-hidden="true"></i><span id="siteTitle">锦宝育儿知识库</span></a>
+    <a class="brand" href="#/"><i aria-hidden="true"></i><span id="siteTitle">锦宝成长知识库</span></a>
     <button class="who" id="who" onclick="openSheet()"></button>
   </div>
 </header>
@@ -305,14 +305,14 @@ function skeleton(){ return '<div class="sk"></div><div class="sk"></div><div cl
 
 /* ===== 首页 ===== */
 function viewHome(){
-  const { cur, next, leftDays } = stageNow();
+  const { cur, next } = stageNow();
   const { months, days } = ageInfo();
   const all = published();
   const target = cur || next;
   const targetList = target ? byStage(target.id) : [];
   const shown = new Set(targetList.map(e => e.id));
   const latest = all.filter(e => !shown.has(e.id)).sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||'')).slice(0, 6);
-  const title = cur ? `现在是<b>${esc(cur.name)}</b>` : (next ? `再过 <b>${leftDays}</b> 天满 ${next.from} 个月` : '');
+  const title = `当前月龄 <b>${months} 个月</b>`;
   const sub = cur ? (targetList.length ? `这个阶段有 ${targetList.length} 条内容` : '这个阶段还没有内容')
                   : (next ? `可以先了解即将到来的${esc(next.name)}` : '');
   const emptyText = cur ? '这个阶段还没有内容。<br>爸爸把抖音链接发给豆包，审核通过后会出现在这里。'
