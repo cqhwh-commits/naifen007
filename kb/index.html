@@ -233,7 +233,7 @@ function viewHome(){
   <div class="stage-grid">${S.data.stages.map(s => {
     const n = all.filter(e => e.stage === s.id).length;
     const isCur = cur && cur.id === s.id, isNext = !cur && next && next.id === s.id;
-    return `<a class="stage ${isCur?'cur':''}" href="##/stage/${esc(s.id)}"><span class="n">${esc(s.name)}</span><span class="c">${isCur?'当前':(isNext?'即将进入':(n ? n + ' 条' : '暂无'))}</span></a>`;
+    return `<a class="stage ${isCur?'cur':''}" href="#/stage/${esc(s.id)}"><span class="n">${esc(s.name)}</span><span class="c">${isCur?'当前':(isNext?'即将进入':(n ? n + ' 条' : '暂无'))}</span></a>`;
   }).join('')}</div>
   <div class="sec"><span>最新内容</span><a href="#/search"><span>查看全部</span></a></div>
   ${latest.length ? entryList(latest.slice(0, 8)) : '<div class="empty"><span>还没有发布的内容</span></div>'}
@@ -374,7 +374,7 @@ function render(){
 }
 
 /* ===== 启动 ===== */
-(async function boot(){
+async function boot(){
   const u = new URLSearchParams(location.search).get('u');
   if(u){ localStorage.setItem(LS_M, u); history.replaceState(null, '', location.pathname + location.hash); }
   S.member = localStorage.getItem(LS_M);
@@ -388,7 +388,8 @@ function render(){
   window.addEventListener('hashchange', render);
   if(!S.member || !memberName(S.member)) openSheet();
   render();
-})();
+}
+boot();
 </script>
 </body>
 </html>
