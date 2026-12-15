@@ -1,0 +1,56 @@
+{
+  "site": {
+    "title": "锦宝育儿知识库",
+    "babyName": "锦宝",
+    "birthday": "2026-06-23"
+  },
+  "stages": [
+    { "id": "m06", "name": "6月龄", "from": 6, "to": 7 },
+    { "id": "m07", "name": "7月龄", "from": 7, "to": 8 },
+    { "id": "m08", "name": "8月龄", "from": 8, "to": 9 },
+    { "id": "m09", "name": "9月龄", "from": 9, "to": 10 },
+    { "id": "m10", "name": "10月龄", "from": 10, "to": 11 },
+    { "id": "m11", "name": "11月龄", "from": 11, "to": 12 },
+    { "id": "m12", "name": "12月龄", "from": 12, "to": 13 },
+    { "id": "y1_2", "name": "1-2岁", "from": 13, "to": 24 },
+    { "id": "y3_4", "name": "3-4岁", "from": 24, "to": 48 },
+    { "id": "y5_6", "name": "5-6岁", "from": 48, "to": 72 }
+  ],
+  "topics": [
+    { "id": "feeding", "name": "喂养" },
+    { "id": "sleep", "name": "睡眠" },
+    { "id": "illness", "name": "疾病护理" },
+    { "id": "motor", "name": "大运动发育" },
+    { "id": "edu", "name": "早教认知" },
+    { "id": "safety", "name": "安全防护" },
+    { "id": "gear", "name": "用品选购" }
+  ],
+  "members": [
+    { "id": "baba", "name": "爸爸" },
+    { "id": "mama", "name": "妈妈" },
+    { "id": "yeye", "name": "爷爷" },
+    { "id": "nainai", "name": "奶奶" },
+    { "id": "waigong", "name": "外公" },
+    { "id": "waipo", "name": "外婆" }
+  ],
+  "entries": [
+    {
+      "id": "sample-001",
+      "status": "published",
+      "sample": true,
+      "title": "示例条目（发布第一条真实内容后删除）",
+      "stage": "m06",
+      "topics": ["feeding"],
+      "summary": "这里显示一条视频的核心观点，用两三句话说清楚“该做什么、为什么”。你发出第一条抖音链接、审核通过后，这条示例会被替换。",
+      "steps": [
+        "这里显示具体做法第一步。",
+        "这里显示具体做法第二步。"
+      ],
+      "cautions": "这里显示注意事项或不适合的情况。",
+      "credibility": { "grade": "C", "basis": "示例数据，仅用于展示版式。" },
+      "source": { "platform": "抖音", "author": "示例博主", "date": "2026-12-15", "url": "" },
+      "rawSummary": "这里是 AI 整理的视频原文摘要，方便想了解原视频全部内容时查看。",
+      "createdAt": "2026-12-15"
+    }
+  ]
+}
