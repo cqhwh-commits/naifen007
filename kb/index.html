@@ -313,8 +313,8 @@ const HERO_ART = '<svg class="hero-art" viewBox="0 0 172 118" fill="none" aria-h
   + '</svg>';
 
 /* ══ 状态与工具 ══ */
-const S = { data:null, member:null, favs:[], q:'', fs:'', ft:'', feed:null, feedErr:false, fm:null, fd:1 };
-const LS_M = 'kb_member', LS_F = 'kb_favs', LS_FL = 'kb_feed_log';
+const S = { data:null, member:null, favs:[], q:'', fs:'', ft:'', feed:null, feedErr:false, fm:null, fd:1, syncSha:null, syncAt:0, syncBusy:false, syncPending:false };
+const LS_M = 'kb_member', LS_F = 'kb_favs', LS_FL = 'kb_feed_log', LS_ST = 'kb_sync_token';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GRADE = { A:'A 权威', B:'B 可信', C:'C 参考', D:'D 存疑' };
@@ -527,6 +527,15 @@ function viewMe(){
   +   '<button class=\"mini\" onclick=\"openSheet()\">切换</button></div>'
   + '<div class=\"sec-h\"><h2>我的收藏</h2><span class=\"muted\" style=\"font-size:12.5px\">' + favs.length + ' 条</span></div>'
   + listBlock(favs, '还没有收藏。看到有用的内容，点亮右侧的星标即可。')
+  + '<div class=\"sec-h\"><h2>家庭同步</h2><span class=\"muted\" style=\"font-size:12.5px\">' + esc(syncStatText()) + '</span></div>'
+  + '<div class=\"card\">'
+  +   '<div class=\"field\">' + I.link + '<input id=\"stok\" type=\"password\" autocomplete=\"off\" placeholder=\"粘贴家庭同步口令（ghp_ 或 github_pat_ 开头）\" aria-label=\"家庭同步口令\"></div>'
+  +   '<div class=\"actions\" style=\"margin-top:12px\">'
+  +     '<button class=\"btn\" onclick=\"saveSyncToken()\">' + I.check + '<span>保存并连接</span></button>'
+  +     (syncToken() ? '<button class=\"btn sec\" onclick=\"clearSyncToken()\"><span>清除口令</span></button>' : '')
+  +   '</div>'
+  + '</div>'
+  + '<p class=\"note\">口令只保存在这台手机。打卡记录通过你自己的私有仓库（kb-sync）在全家手机间同步，同一口令粘贴到其他手机即可互通。</p>'
   + '<div class=\"sec-h\"><h2>知识库链接</h2></div>'
   + '<div class=\"group\">'
   +   '<div class=\"link-row\"><div class=\"u\"><div class=\"nm\">一个链接，全家共用</div><div class=\"l\">' + esc(siteLink()) + '</div></div>'
@@ -544,7 +553,20 @@ function feedDate(mid, n){
   return d;
 }
 function fmtKey(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
-function feedLog(){ try{ return JSON.parse(localStorage.getItem(LS_FL) || '{}'); }catch(e){ return {}; } }
+function isDone(rec, key){ return !!(rec && rec[key] && rec[key][0]); }
+function normLog(obj){
+  const out = {};
+  for(const d in (obj || {})){
+    out[d] = {};
+    for(const k in obj[d]){
+      const v = obj[d][k];
+      out[d][k] = Array.isArray(v) ? v : [v ? 1 : 0, 0];
+    }
+  }
+  return out;
+}
+function feedLog(){ try{ return normLog(JSON.parse(localStorage.getItem(LS_FL) || '{}')); }catch(e){ return {}; } }
+function saveFeedLog(log){ localStorage.setItem(LS_FL, JSON.stringify(log)); }
 function feedDefault(){
   const today = new Date(); today.setHours(0,0,0,0);
   for(const m of S.feed.months){
@@ -558,10 +580,12 @@ function toggleFeed(slot){
   const key = fmtKey(feedDate(S.fm, S.fd));
   const log = feedLog();
   log[key] = log[key] || {};
-  log[key][slot] = !log[key][slot];
-  localStorage.setItem(LS_FL, JSON.stringify(log));
-  toast(log[key][slot] ? '已打卡' : '已取消打卡');
+  const now = !isDone(log[key], slot);
+  log[key][slot] = [now ? 1 : 0, Date.now()];
+  saveFeedLog(log);
+  toast(now ? '已打卡' : '已取消打卡');
   render();
+  if(syncToken()) syncPush();
 }
 function selFeedDay(n){ S.fd = n; render(); }
 function selFeedMonth(id){ S.fm = id; const def = feedDefault(); S.fd = (def.id === id ? def.n : 1); render(); }
@@ -588,14 +612,14 @@ function viewFood(){
     const has = items && items.length;
     return '<div class=\"f-slot\"><div class=\"k\">' + esc(label) + '</div>'
       + '<div class=\"items\">' + (has ? items.map(esc).join('\n') : '<span class=\"none\">原表这天没安排</span>') + '</div>'
-      + (has ? '<button class=\"f-check ' + (rec[key] ? 'on' : '') + '\" onclick=\"toggleFeed(\'' + key + '\')\">' + I.check + '<span>' + (rec[key] ? '已打卡' : '打卡') + '</span></button>' : '')
+      + (has ? '<button class=\"f-check ' + (isDone(rec, key) ? 'on' : '') + '\" onclick=\"toggleFeed(\'' + key + '\')\">' + I.check + '<span>' + (isDone(rec, key) ? '已打卡' : '打卡') + '</span></button>' : '')
       + '</div>';
   };
   let done = 0;
   for(const d of m.days){
     const r = log[fmtKey(feedDate(m.id, d.n))] || {};
     const need = (d.am.length ? 1 : 0) + (d.pm.length ? 1 : 0);
-    const got = (d.am.length && r.am ? 1 : 0) + (d.pm.length && r.pm ? 1 : 0);
+    const got = (d.am.length && isDone(r, 'am') ? 1 : 0) + (d.pm.length && isDone(r, 'pm') ? 1 : 0);
     if(need > 0 && got === need) done++;
   }
   return ''
@@ -614,10 +638,88 @@ function viewFood(){
       const cls = [d.n === S.fd ? 'sel' : '', fmtKey(dt) === fmtKey(today) ? 'today' : '', dt > today ? 'future' : ''].filter(Boolean).join(' ');
       return '<button class="f-day ' + cls + '" onclick="selFeedDay(' + d.n + ')">'
         + '<span>第' + d.n + '天</span>'
-        + '<span class="dots"><span class="dt ' + (r.am ? 'on' : '') + '"></span><span class="dt ' + (r.pm ? 'on' : '') + '"></span></span></button>';
+        + '<span class="dots"><span class="dt ' + (isDone(r, 'am') ? 'on' : '') + '"></span><span class="dt ' + (isDone(r, 'pm') ? 'on' : '') + '"></span></span></button>';
     }).join('') + '</div>'
-  + '<p class="note">“第N天”从锦宝满 ' + esc(m.name) + ' 那天（' + (feedDate(m.id,1).getMonth()+1) + '月' + feedDate(m.id,1).getDate() + '日 = 第1天）顺推，打卡记录只保存在这台手机上。</p>';
+  + '<p class="note">“第N天”从锦宝满 ' + esc(m.name) + ' 那天（' + (feedDate(m.id,1).getMonth()+1) + '月' + feedDate(m.id,1).getDate() + '日 = 第1天）顺推。' + (syncToken() ? '打卡记录已开启家庭同步。' : '在“我的”页面粘贴家庭同步口令后，打卡记录自动全家人互通。') + '</p>';
 }
+
+/* ══ 家庭同步（GitHub 私有仓库 kb-sync） ══ */
+const SYNC_API = 'https://api.github.com/repos/cqhwh-commits/kb-sync/contents/feed-log.json';
+function syncToken(){ return (localStorage.getItem(LS_ST) || '').trim(); }
+function mergeLog(a, b){
+  const out = {};
+  const dates = new Set(Object.keys(a || {}).concat(Object.keys(b || {})));
+  dates.forEach(d => {
+    const ra = (a || {})[d] || {}, rb = (b || {})[d] || {}, o = {};
+    new Set(Object.keys(ra).concat(Object.keys(rb))).forEach(k => {
+      const va = ra[k], vb = rb[k];
+      o[k] = !va ? vb : (!vb ? va : ((vb[1] || 0) > (va[1] || 0) ? vb : va));
+    });
+    out[d] = o;
+  });
+  return out;
+}
+function b64enc(str){ return btoa(String.fromCharCode.apply(null, new TextEncoder().encode(str))); }
+function b64dec(b64){ const bin = atob(String(b64).replace(/\n/g, '')); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
+async function syncFetch(method, body){
+  return fetch(SYNC_API + '?t=' + Date.now(), {
+    method: method, cache: 'no-store',
+    headers: { 'Authorization': 'Bearer ' + syncToken(), 'Accept': 'application/vnd.github+json' },
+    body: body ? JSON.stringify(body) : undefined
+  });
+}
+async function syncPull(){
+  try{
+    const r = await syncFetch('GET');
+    if(r.status === 401 || r.status === 403) return 'auth';
+    if(!r.ok) return 'net';
+    const j = await r.json();
+    S.syncSha = j.sha;
+    let remote = {};
+    try{ remote = (JSON.parse(b64dec(j.content)).log) || {}; }catch(e){ remote = {}; }
+    saveFeedLog(mergeLog(feedLog(), remote));
+    S.syncAt = Date.now();
+    return 'ok';
+  }catch(e){ return 'net'; }
+}
+async function syncPush(){
+  if(!syncToken() || S.syncBusy){ S.syncPending = true; return; }
+  S.syncBusy = true;
+  try{
+    const payload = { version: 1, updatedAt: new Date().toISOString(), log: feedLog() };
+    if(!S.syncSha){
+      const g = await syncFetch('GET');
+      if(g.ok) S.syncSha = (await g.json()).sha;
+    }
+    const put = sh => syncFetch('PUT', {
+      message: 'kb-sync: 打卡记录同步',
+      content: b64enc(JSON.stringify(payload, null, 2)),
+      ...(sh ? { sha: sh } : {})
+    });
+    let r = await put(S.syncSha);
+    if(r.status === 409){ await syncPull(); r = await put(S.syncSha); }
+    if(r.ok){ const j = await r.json(); S.syncSha = (j.content || {}).sha || S.syncSha; S.syncAt = Date.now(); }
+  }catch(e){ /* 网络异常：本地已保存，下次打开或打卡时会自动补推 */ }
+  finally{
+    S.syncBusy = false;
+    if(S.syncPending){ S.syncPending = false; syncPush(); }
+  }
+}
+function syncStatText(){
+  if(!syncToken()) return '未连接';
+  if(S.syncAt){ const s = Math.round((Date.now() - S.syncAt) / 1000); return s < 60 ? '已连接 · 刚刚同步' : ('已连接 · ' + Math.round(s / 60) + ' 分钟前同步'); }
+  return '已设置口令';
+}
+async function saveSyncToken(){
+  const el = $('#stok'); const t = ((el && el.value) || '').trim();
+  if(!t){ toast('请先粘贴口令'); return; }
+  localStorage.setItem(LS_ST, t);
+  const ok = await syncPull();
+  if(ok === 'ok'){ await syncPush(); toast('已连接，打卡记录已同步'); render(); }
+  else if(ok === 'auth'){ toast('口令无效或没有 kb-sync 权限，请核对'); }
+  else { toast('网络异常，口令已保存，稍后会自动同步'); }
+}
+function clearSyncToken(){ localStorage.removeItem(LS_ST); S.syncSha = null; S.syncAt = 0; toast('已清除口令'); render(); }
 
 /* ══ 复制 ══ */
 async function copyText(t){
@@ -669,6 +771,7 @@ async function boot(){
   $('#siteTitle').textContent = S.data.site.title; document.title = S.data.site.title;
   window.addEventListener('hashchange', render);
   render();
+  if(syncToken()){ syncPull().then(ok => { if(ok === 'ok'){ render(); syncPush(); } }); }
   if(!S.member || !memberName(S.member)) openSheet();
 }
 boot();
