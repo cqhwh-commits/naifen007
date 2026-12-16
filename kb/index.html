@@ -208,6 +208,31 @@ select.pill{appearance:none;padding-right:34px;
   background:var(--surface);font-size:16px;font-weight:700}
 .members button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 
+/* ══ 辅食打卡 ══ */
+.f-theme{background:var(--marker-soft);border:1px solid color-mix(in srgb,var(--marker) 30%,transparent);border-radius:var(--r-card);padding:14px 16px;margin-bottom:12px}
+.f-theme .t{font-size:15px;font-weight:800;color:var(--marker)}
+.f-theme li{margin:6px 0 0 1.2em;font-size:13.5px;line-height:1.7}
+.f-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px}
+.f-head .d{font-size:19px;font-weight:800}
+.f-badge{font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--marker-soft);color:var(--marker)}
+.f-badge.now{background:var(--accent-soft);color:var(--accent)}
+.f-slot{display:flex;align-items:flex-start;gap:12px;padding:13px 0}
+.f-slot + .f-slot{border-top:1px solid var(--line)}
+.f-slot .k{flex:none;width:86px;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--muted);padding-top:3px;line-height:1.5}
+.f-slot .items{flex:1;min-width:0;font-size:15px;line-height:1.75;white-space:pre-wrap}
+.f-slot .items .none{color:var(--muted);font-size:13.5px}
+.f-check{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));color:var(--accent);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:5px;background:var(--surface)}
+.f-check.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.f-check svg{width:16px;height:16px}
+.f-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.f-day{min-height:58px;border:1px solid var(--line);border-radius:var(--r-ctrl);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:700;color:var(--ink)}
+.f-day .dots{display:flex;gap:4px}
+.f-day .dt{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.f-day .dt.on{background:var(--marker)}
+.f-day.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.f-day.today{border-color:var(--marker);color:var(--marker)}
+.f-day.future{opacity:.55}
+
 /* ══ 状态与反馈 ══ */
 .sk{background:var(--field);border-radius:var(--r-card);height:66px;margin-bottom:12px;
   animation:pulse 1.4s ease-in-out infinite}
@@ -237,6 +262,7 @@ select.pill{appearance:none;padding-right:34px;
 <nav class="tabbar" aria-label="主导航">
   <div class="in">
     <a href="#/" data-tab="home"><span id="i-home"></span><span>首页</span></a>
+    <a href="#/food" data-tab="food"><span id="i-food"></span><span>辅食</span></a>
     <a href="#/search" data-tab="search"><span id="i-search"></span><span>搜索</span></a>
     <a href="#/me" data-tab="me"><span id="i-me"></span><span>我的</span></a>
   </div>
@@ -267,10 +293,13 @@ const I = {
   copy:'<svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg>',
   x:'<svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>',
   book:'<svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,24H72A32,32,0,0,0,40,56V224a8,8,0,0,0,8,8H192a8,8,0,0,0,0-16H56a16,16,0,0,1,16-16H208a8,8,0,0,0,8-8V32A8,8,0,0,0,208,24Zm-8,160H72a31.82,31.82,0,0,0-16,4.29V56A16,16,0,0,1,72,40H200Z"/></svg>',
-  chev:'<svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>'
+  chev:'<svg class="ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>',
+  bowl:'<svg class="ic" viewBox="0 0 256 256" fill="none" aria-hidden="true"><path d="M28 112h200a100 100 0 0 1-200 0Z" fill="currentColor"/><path d="M100 44c-12 14 12 22 0 36M156 36c-12 14 12 22 0 36" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg>',
+  check:'<svg class="ic" viewBox="0 0 256 256" fill="none" aria-hidden="true"><path d="M48 134l52 52 108-116" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 document.getElementById('i-home').innerHTML = I.house;
 document.getElementById('i-search').innerHTML = I.search;
+document.getElementById('i-food').innerHTML = I.bowl;
 document.getElementById('i-me').innerHTML = I.user;
 
 /* 首页手绘感小景：山丘 + 太阳 + 小脚印 */
@@ -284,8 +313,8 @@ const HERO_ART = '<svg class="hero-art" viewBox="0 0 172 118" fill="none" aria-h
   + '</svg>';
 
 /* ══ 状态与工具 ══ */
-const S = { data:null, member:null, favs:[], q:'', fs:'', ft:'' };
-const LS_M = 'kb_member', LS_F = 'kb_favs';
+const S = { data:null, member:null, favs:[], q:'', fs:'', ft:'', feed:null, feedErr:false, fm:null, fd:1 };
+const LS_M = 'kb_member', LS_F = 'kb_favs', LS_FL = 'kb_feed_log';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GRADE = { A:'A 权威', B:'B 可信', C:'C 参考', D:'D 存疑' };
@@ -500,10 +529,94 @@ function viewMe(){
   + listBlock(favs, '还没有收藏。看到有用的内容，点亮右侧的星标即可。')
   + '<div class=\"sec-h\"><h2>知识库链接</h2></div>'
   + '<div class=\"group\">'
-  +   '<div class=\"link-row"><div class=\"u\"><div class=\"nm\">一个链接，全家共用</div><div class=\"l\">' + esc(siteLink()) + '</div></div>'
+  +   '<div class=\"link-row\"><div class=\"u\"><div class=\"nm\">一个链接，全家共用</div><div class=\"l\">' + esc(siteLink()) + '</div></div>'
   +   '<button class=\"mini\" onclick=\"copyText(\'' + esc(siteLink()) + '\')\">复制</button></div>'
   + '</div>'
   + '<p class=\"note\">把这个链接发给家人即可。每个人第一次打开时选择自己的身份，收藏只保存在各自的手机上。</p>';
+}
+
+/* ══ 辅食计划与打卡 ══ */
+function feedMonth(id){ return S.feed ? S.feed.months.find(m => m.id === id) : null; }
+function feedDate(mid, n){
+  const mi = parseInt(mid.slice(1), 10);
+  const b = new Date(S.data.site.birthday + 'T00:00:00');
+  const d = new Date(b); d.setMonth(b.getMonth() + mi); d.setDate(d.getDate() + (n - 1));
+  return d;
+}
+function fmtKey(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function feedLog(){ try{ return JSON.parse(localStorage.getItem(LS_FL) || '{}'); }catch(e){ return {}; } }
+function feedDefault(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  for(const m of S.feed.months){
+    const s = feedDate(m.id, 1), e = feedDate(m.id, 30);
+    if(today >= s && today <= e) return { id:m.id, n: Math.round((today - s) / 86400000) + 1 };
+  }
+  for(const m of S.feed.months){ if(today < feedDate(m.id, 1)) return { id:m.id, n:1 }; }
+  return { id:S.feed.months[S.feed.months.length-1].id, n:30 };
+}
+function toggleFeed(slot){
+  const key = fmtKey(feedDate(S.fm, S.fd));
+  const log = feedLog();
+  log[key] = log[key] || {};
+  log[key][slot] = !log[key][slot];
+  localStorage.setItem(LS_FL, JSON.stringify(log));
+  toast(log[key][slot] ? '已打卡' : '已取消打卡');
+  render();
+}
+function selFeedDay(n){ S.fd = n; render(); }
+function selFeedMonth(id){ S.fm = id; const def = feedDefault(); S.fd = (def.id === id ? def.n : 1); render(); }
+async function loadFeed(){
+  try{
+    const r = await fetch('feeding.json?t=' + Date.now(), { cache:'no-store' });
+    if(!r.ok) throw new Error(r.status);
+    S.feed = await r.json();
+  }catch(e){ S.feedErr = true; }
+  render();
+}
+function viewFood(){
+  if(S.feedErr) return '<div class=\"card empty\">' + I.book + '<span>辅食计划加载失败，请检查网络后重试。</span><br><button class=\"btn\" style=\"margin-top:12px\" onclick=\"S.feedErr=false;loadFeed()\"><span>重试</span></button></div>';
+  if(!S.fm){ const def = feedDefault(); S.fm = def.id; S.fd = def.n; }
+  const m = feedMonth(S.fm); if(!m) return '';
+  const day = m.days.find(d => d.n === S.fd) || m.days[0];
+  const date = feedDate(m.id, day.n);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const diff = Math.round((date - today) / 86400000);
+  const badge = diff === 0 ? '<span class=\"f-badge now\">今天</span>'
+              : (diff > 0 ? '<span class=\"f-badge\">还有 ' + diff + ' 天</span>' : '<span class=\"f-badge\">已过 ' + (-diff) + ' 天</span>');
+  const log = feedLog(); const rec = log[fmtKey(date)] || {};
+  const slotRow = (label, items, key) => {
+    const has = items && items.length;
+    return '<div class=\"f-slot\"><div class=\"k\">' + esc(label) + '</div>'
+      + '<div class=\"items\">' + (has ? items.map(esc).join('\n') : '<span class=\"none\">原表这天没安排</span>') + '</div>'
+      + (has ? '<button class=\"f-check ' + (rec[key] ? 'on' : '') + '\" onclick=\"toggleFeed(\'' + key + '\')\">' + I.check + '<span>' + (rec[key] ? '已打卡' : '打卡') + '</span></button>' : '')
+      + '</div>';
+  };
+  let done = 0;
+  for(const d of m.days){
+    const r = log[fmtKey(feedDate(m.id, d.n))] || {};
+    const need = (d.am.length ? 1 : 0) + (d.pm.length ? 1 : 0);
+    const got = (d.am.length && r.am ? 1 : 0) + (d.pm.length && r.pm ? 1 : 0);
+    if(need > 0 && got === need) done++;
+  }
+  return ''
+  + '<h1 class="h1" style="margin-top:14px">辅食打卡</h1>'
+  + '<div class="scope">' + S.feed.months.map(x =>
+      '<button class="pill ' + (x.id === S.fm ? 'sel' : '') + '" onclick="selFeedMonth(\'' + esc(x.id) + '\')">' + esc(x.name) + '</button>').join('') + '</div>'
+  + '<div class="f-theme"><div class="t">' + esc(m.name) + ' · ' + esc(m.theme) + '</div><ul>' + m.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul></div>'
+  + '<div class="card">'
+  +   '<div class="f-head"><div class="d">' + (date.getMonth()+1) + '月' + date.getDate() + '日 · ' + esc(m.name) + '第' + day.n + '天</div>' + badge + '</div>'
+  +   slotRow(m.slots[0], day.am, 'am')
+  +   slotRow(m.slots[1], day.pm, 'pm')
+  + '</div>'
+  + '<div class="sec-h"><h2>30 天计划</h2><span class="muted" style="font-size:12.5px">本月完整打卡 ' + done + ' / 30 天</span></div>'
+  + '<div class="f-grid">' + m.days.map(d => {
+      const dt = feedDate(m.id, d.n); const r = log[fmtKey(dt)] || {};
+      const cls = [d.n === S.fd ? 'sel' : '', fmtKey(dt) === fmtKey(today) ? 'today' : '', dt > today ? 'future' : ''].filter(Boolean).join(' ');
+      return '<button class="f-day ' + cls + '" onclick="selFeedDay(' + d.n + ')">'
+        + '<span>第' + d.n + '天</span>'
+        + '<span class="dots"><span class="dt ' + (r.am ? 'on' : '') + '"></span><span class="dt ' + (r.pm ? 'on' : '') + '"></span></span></button>';
+    }).join('') + '</div>'
+  + '<p class="note">“第N天”从锦宝满 ' + esc(m.name) + ' 那天（' + (feedDate(m.id,1).getMonth()+1) + '月' + feedDate(m.id,1).getDate() + '日 = 第1天）顺推，打卡记录只保存在这台手机上。</p>';
 }
 
 /* ══ 复制 ══ */
@@ -514,9 +627,10 @@ async function copyText(t){
 
 /* ══ 路由 ══ */
 function route(){
-  const parts = location.hash.replace(/^#\//, '').split('?')[0].split('/').filter(Boolean);
+  const parts = location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
   if(parts[0] === 'stage' && parts[1]) return ['stage', parts[1]];
   if(parts[0] === 'entry' && parts[1]) return ['entry', parts[1]];
+  if(parts[0] === 'food') return ['food'];
   if(parts[0] === 'search') return ['search'];
   if(parts[0] === 'me') return ['me'];
   return ['home'];
@@ -533,6 +647,10 @@ function render(){
   if(page === 'home') v.innerHTML = viewHome();
   else if(page === 'stage') v.innerHTML = viewStage(arg);
   else if(page === 'entry') v.innerHTML = viewEntry(arg);
+  else if(page === 'food'){
+    if(!S.feed && !S.feedErr){ v.innerHTML = skeleton(); loadFeed(); }
+    else v.innerHTML = viewFood();
+  }
   else if(page === 'search'){ v.innerHTML = viewSearch(); runSearch(); }
   else v.innerHTML = viewMe();
   if(page === 'home'){ const c = document.querySelector('.tick.cur, .tick.next'); if(c) c.scrollIntoView({ inline:'center', block:'nearest' }); }
@@ -545,7 +663,7 @@ async function boot(){
   S.member = localStorage.getItem(LS_M);
   try { S.favs = JSON.parse(localStorage.getItem(LS_F) || '[]'); } catch(e){ S.favs = []; }
   try { await loadData(); } catch(e){
-    $('#view').innerHTML = '<div class=\"card empty\">' + I.book + '<span>内容加载失败，请检查网络后重试。</span><br><button class=\"btn\" style=\"margin-top:12px\" onclick=\"boot()\"><span>重试</span></button></div>';
+    $('#view').innerHTML = '<div class="card empty">' + I.book + '<span>内容加载失败，请检查网络后重试。</span><br><button class="btn" style="margin-top:12px" onclick="boot()"><span>重试</span></button></div>';
     return;
   }
   $('#siteTitle').textContent = S.data.site.title; document.title = S.data.site.title;
@@ -562,6 +680,7 @@ window.__UI_CAPTURE__={
     {id:'home',  label:'首页 · 当前月龄'},
     {id:'stage', label:'月龄分组', go:async()=>{ location.hash='#/stage/m06'; await new Promise(r=>setTimeout(r,350)); }},
     {id:'entry', label:'内容详情', go:async()=>{ location.hash='#/entry/dy-7715751537934454025'; await new Promise(r=>setTimeout(r,350)); }},
+    {id:'food',  label:'辅食打卡', go:async()=>{ location.hash='#/food'; await new Promise(r=>setTimeout(r,500)); }},
     {id:'search',label:'搜索', go:async()=>{ location.hash='#/search'; await new Promise(r=>setTimeout(r,350)); }},
     {id:'me',    label:'我的', go:async()=>{ location.hash='#/me'; await new Promise(r=>setTimeout(r,350)); }},
     {id:'sheet', label:'身份弹层', go:async()=>{ location.hash='#/'; await new Promise(r=>setTimeout(r,300)); openSheet(); await new Promise(r=>setTimeout(r,350)); }}
