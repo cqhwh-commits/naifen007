@@ -306,7 +306,7 @@ function byStage(id){ return published().filter(e => e.stage === id); }
 
 /* ══ 身份 ══ */
 function memberName(id){ const m = S.data.members.find(m => m.id === id); return m ? m.name : ''; }
-function memberLink(id){ return location.origin + PAIR + '?u=' + id; }
+function siteLink(){ return location.origin + PAIR; }
 function pickMember(id){ localStorage.setItem(LS_M, id); S.member = id; closeSheet(); render(); }
 function openSheet(){ renderSheet(); const s=$('#sheet'); s.classList.add('show'); requestAnimationFrame(()=>s.classList.add('in')); }
 function closeSheet(){ const s=$('#sheet'); s.classList.remove('in'); setTimeout(()=>s.classList.remove('show'), 250); }
@@ -498,12 +498,12 @@ function viewMe(){
   +   '<button class=\"mini\" onclick=\"openSheet()\">切换</button></div>'
   + '<div class=\"sec-h\"><h2>我的收藏</h2><span class=\"muted\" style=\"font-size:12.5px\">' + favs.length + ' 条</span></div>'
   + listBlock(favs, '还没有收藏。看到有用的内容，点亮右侧的星标即可。')
-  + '<div class=\"sec-h\"><h2>家人专属链接</h2></div>'
-  + '<div class=\"group\">' + S.data.members.map(m =>
-      '<div class=\"link-row\"><div class=\"u\"><div class=\"nm\">' + esc(m.name) + '</div><div class=\"l\">' + esc(memberLink(m.id)) + '</div></div>'
-      + '<button class=\"mini\" onclick=\"copyText(\'' + esc(memberLink(m.id)) + '\')\">复制</button></div>').join('')
+  + '<div class=\"sec-h\"><h2>知识库链接</h2></div>'
+  + '<div class=\"group\">'
+  +   '<div class=\"link-row"><div class=\"u\"><div class=\"nm\">一个链接，全家共用</div><div class=\"l\">' + esc(siteLink()) + '</div></div>'
+  +   '<button class=\"mini\" onclick=\"copyText(\'' + esc(siteLink()) + '\')\">复制</button></div>'
   + '</div>'
-  + '<p class=\"note\">把对应的链接发给家人，对方点开后手机会记住身份。收藏只保存在各自的手机上。</p>';
+  + '<p class=\"note\">把这个链接发给家人即可。每个人第一次打开时选择自己的身份，收藏只保存在各自的手机上。</p>';
 }
 
 /* ══ 复制 ══ */
@@ -542,8 +542,6 @@ function render(){
 /* ══ 启动 ══ */
 async function boot(){
   $('#view').innerHTML = skeleton();
-  const u = new URLSearchParams(location.search).get('u');
-  if(u){ localStorage.setItem(LS_M, u); history.replaceState(null, '', location.pathname + location.hash); }
   S.member = localStorage.getItem(LS_M);
   try { S.favs = JSON.parse(localStorage.getItem(LS_F) || '[]'); } catch(e){ S.favs = []; }
   try { await loadData(); } catch(e){
